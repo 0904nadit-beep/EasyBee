@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="description" content="Compare documents and review possible matching sources with EasyBee.">
+  <title>EasyBee — Document similarity</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="EasyBee home"><span class="brand-mark" aria-hidden="true">e</span><span>easybee</span></a>
+    <span class="top-note"><span class="status-dot"></span> Private document analysis</span>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro">
+      <p class="eyebrow">DOCUMENT REVIEW, MADE CLEAR</p>
+      <h1>See where your writing<br class="desktop-break"> overlaps.</h1>
+      <p class="intro-copy">Compare two documents side by side, or look for related material in trusted scholarly and reference sources.</p>
+    </section>
+
+    <section class="workspace" aria-label="Document comparison tool">
+      <div class="tabs" role="tablist" aria-label="Choose a check">
+        <button class="tab active" id="tab-documents" role="tab" aria-selected="true" aria-controls="panel-documents" data-panel="documents">Document comparison</button>
+        <button class="tab" id="tab-web" role="tab" aria-selected="false" aria-controls="panel-web" data-panel="web">External sources</button>
+      </div>
+
+      <section class="panel" id="panel-documents" role="tabpanel" aria-labelledby="tab-documents">
+        <div class="panel-heading"><div><h2>Compare two documents</h2><p>Choose TXT, PDF or DOCX files up to 10 MB each.</p></div><span class="step-badge">01 / 02</span></div>
+        <form id="similarity-form" class="check-form">
+          <div class="file-grid">
+            <label class="file-card" for="document-a"><span class="file-index">A</span><span class="file-title">First document</span><span class="file-hint" data-file-label="document-a">Browse or drop a file</span><input id="document-a" name="document_a" type="file" accept=".txt,.pdf,.docx" required></label>
+            <label class="file-card" for="document-b"><span class="file-index">B</span><span class="file-title">Second document</span><span class="file-hint" data-file-label="document-b">Browse or drop a file</span><input id="document-b" name="document_b" type="file" accept=".txt,.pdf,.docx" required></label>
+          </div>
+          <div class="form-footer"><p class="privacy-note"><span aria-hidden="true">⌑</span> Files are processed for this check and are not saved by EasyBee.</p><button class="primary-button" type="submit">Compare documents <span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+
+      <section class="panel hidden" id="panel-web" role="tabpanel" aria-labelledby="tab-web" hidden>
+        <div class="panel-heading"><div><h2>Search external sources</h2><p>Compare document excerpts with results from four registered providers.</p></div><span class="step-badge">01 / 02</span></div>
+        <form id="external-form" class="check-form">
+          <label class="file-card single-file" for="external-document"><span class="file-index">↥</span><span class="file-title">Choose a document</span><span class="file-hint" data-file-label="external-document">Browse or drop a file</span><input id="external-document" name="document" type="file" accept=".txt,.pdf,.docx" required></label>
+          <label class="consent"><input id="external-consent" name="external_search_consent" type="checkbox" required><span>I agree that selected excerpts from this document will be sent to Wikipedia, Crossref, OpenAlex and arXiv to search for possible matches.</span></label>
+          <p class="privacy-note">Search results are limited to sources these providers can find. Similarity scores are evidence for review, not a verdict.</p>
+          <div class="form-footer"><span></span><button class="primary-button" type="submit">Search sources <span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" hidden></section>
+    <footer><span>EasyBee</span><span>Similarity helps you review. It does not determine plagiarism.</span></footer>
+  </main>
+</body>
+</html>

@@ -1,9 +1,11 @@
 
+import asyncio
 import math
 import re
 from collections import Counter
 
 import httpx
+from starlette.concurrency import run_in_threadpool
 
 from backend.similarity import compare_documents
 from backend.source_providers import (
@@ -29,6 +31,7 @@ DEFAULT_SOURCE_COMPARISONS = 10
 MAX_SOURCE_COMPARISONS = 20
 
 MAX_QUERY_CHARS = 220
+SEARCH_QUERY_TIMEOUT_SECONDS = 25
 
 QUERY_WINDOW_WORDS = 9
 QUERY_WINDOW_STEP = 4
@@ -715,10 +718,13 @@ async def check_external_sources(
 
         try:
 
-            search_result = await search_sources(
-                query,
-                limit_per_provider=limit_per_provider,
-                client=client
+            search_result = await asyncio.wait_for(
+                search_sources(
+                    query,
+                    limit_per_provider=limit_per_provider,
+                    client=client
+                ),
+                timeout=SEARCH_QUERY_TIMEOUT_SECONDS,
             )
 
             if not isinstance(search_result, dict):
@@ -868,7 +874,8 @@ async def check_external_sources(
 
         try:
 
-            comparison = compare_source(
+            comparison = await run_in_threadpool(
+                compare_source,
                 document_text,
                 source
             )

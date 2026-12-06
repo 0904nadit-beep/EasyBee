@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: easybee-api-0904nadit
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: EASYBEE_ENVIRONMENT
+        value: production
+      - key: EASYBEE_CORS_ORIGINS
+        value: https://easybee-0904nadit.web.app,https://easybee-0904nadit.firebaseapp.com
+      - key: EASYBEE_MAX_CONCURRENT_UPLOADS
+        value: "1"
+      - key: EASYBEE_SIMILARITY_REQUESTS_PER_MINUTE
+        value: "10"
+      - key: EASYBEE_EXTERNAL_REQUESTS_PER_MINUTE
+        value: "3"

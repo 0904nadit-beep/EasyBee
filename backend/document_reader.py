@@ -69,7 +69,8 @@ def extract_text(filename: str, file_bytes: bytes) -> str:
 
     except Exception as error:
         raise ValueError(
-            f"Could not read the document: {error}"
+            "Could not read this document. Check that the file is valid "
+            "and is not damaged."
         ) from error
 
     text = text.strip()
