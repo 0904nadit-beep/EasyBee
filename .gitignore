@@ -1,0 +1,47 @@
+﻿# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Node dependencies
+node_modules/
+
+# Firebase local files
+.firebase/
+firebase-debug.log
+
+# Local reference repositories
+references/
+
+# Temporary and uploaded user documents
+uploads/
+user_uploads/
+temp/
+tmp/
+
+# Database files and logs
+*.sqlite3
+*.db
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
